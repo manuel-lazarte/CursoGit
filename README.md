@@ -61,3 +61,49 @@ git reset --soft HEAD~1
 4. Prefijos semánticos: `feat:`, `fix:`, `perf:`, `build:`, `ci:`, `docs:`, `refactor:`, `style:`, `test:`.
 
 Ejemplo: `git commit -m "feat: Add new search feature"`
+
+---
+
+## Clase 3 - GitHub y SSH
+
+**¿Qué es GitHub?** Plataforma en la nube y red social para desarrolladores que permite alojar y colaborar en proyectos usando Git.
+
+**Git vs GitHub:** Git es el sistema de control de versiones local. GitHub es el servidor donde se almacenan y comparten los repositorios. **No son lo mismo.**
+
+### SSH vs HTTPS
+
+- **HTTPS:** pide autenticación cada vez que se sube algo.
+- **SSH:** se configura una sola vez y deja de pedir credenciales.
+
+**Lo recomendable es siempre usar SSH.**
+
+### Configuración de SSH
+
+```bash
+ssh-keygen -t ed25519 -C "tu-correo@email.com"
+cat ~/.ssh/id_ed25519.pub
+# Pegar la llave en GitHub: Settings → SSH and GPG Keys → New SSH Key
+ssh -T git@github.com
+```
+
+### Conectar y clonar repositorios
+
+```bash
+git remote add origin git@github.com:TuUser/TuRepo.git
+git branch -M main
+git push -u origin main
+
+# Clonar:
+git clone "git@github.com:TuUser/TuRepo.git"
+
+# Cambiar URL del remoto:
+git remote set-url origin "git@github.com:TuUser/TuRepo.git"
+git remote -v
+```
+
+### Subir y bajar cambios
+
+```bash
+git push origin <rama>
+git pull origin <rama>
+```
