@@ -107,3 +107,50 @@ git remote -v
 git push origin <rama>
 git pull origin <rama>
 ```
+
+---
+
+## Clase 4 - Ramas y Gitflow Básico
+
+Las **ramas** son una bifurcación del estado del código que crea un camino paralelo de desarrollo.
+
+### Comandos `git branch`
+
+```bash
+git branch
+git branch <rama>
+git branch -D <rama>
+```
+
+### `git checkout` enfocado en ramas
+
+```bash
+git checkout <rama>
+git checkout -b <rama>
+```
+
+### `git checkout` vs `git switch`
+
+`git checkout` es multipropósito (ramas, commits, archivos) pero puede dejarte en *Detached HEAD*. Desde Git 2.23 (2019) existe `git switch`, especializado solo en ramas y más seguro.
+
+### Gitflow Básico
+
+Flujo de trabajo que ordena el manejo de ramas y versiones.
+
+**Ramas principales:**
+- **main:** código en producción.
+- **develop:** preproducción. Donde más se trabaja en el día a día.
+
+**Ramas de apoyo:**
+
+| Rama | Nace de | Muere en | Propósito |
+|------|---------|----------|-----------|
+| `develop` | `main` | Jamás (es eterna) | Día a día del equipo |
+| `feature/*` | `develop` | `develop` | Una tarea específica |
+| `release/*` | `develop` | `main` y `develop` | Pulir la versión final |
+| `hotfix/*` | `main` | `main` y `develop` | Arreglar producción |
+
+**Ejemplos de nombres:**
+- `feature/add-search-bar`
+- `release/v1.0.0`
+- `hotfix/login-authentication-error`
