@@ -154,3 +154,71 @@ Flujo de trabajo que ordena el manejo de ramas y versiones.
 - `feature/add-search-bar`
 - `release/v1.0.0`
 - `hotfix/login-authentication-error`
+
+---
+
+## Clase 5 - Remote, SSH Múltiple y Checkout
+
+### `git remote`
+
+```bash
+git remote -v
+git remote add <apodo> "url"
+git remote set-url <apodo> "url"
+```
+
+### Múltiples SSH
+
+Si tenemos más de una cuenta de GitHub necesitamos llaves separadas. Cada cuenta necesita su propio túnel.
+
+**Paso 1 - Generar nueva llave:**
+
+```bash
+ssh-keygen -t ed25519 -C "micorreo@gmail.com" -f ~/.ssh/id_miname
+```
+
+**Paso 2 - Crear `~/.ssh/config`:**
+
+```
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519
+
+Host github-miname
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_miname
+```
+
+**Paso 3 - Verificar:**
+
+```bash
+ssh -T git@github-miname
+git clone git@github-miname:usuario/repo.git
+```
+
+### Configuraciones locales
+
+Sin `--global`, aplican solo al repo actual:
+
+```bash
+git config user.name "Mi nuevo Name"
+git config user.email "micorreo@gmail.com"
+```
+
+### `git checkout` y Detached HEAD
+
+`git checkout` mueve el HEAD a un commit o rama. Cuando el HEAD apunta a un commit (no a una rama) entras en *Detached HEAD*: puedes ver y experimentar, pero los cambios se pierden si no creas una rama nueva.
+
+```bash
+git checkout <hash_antiguo>
+git checkout <rama>
+git checkout <hash_commit_creado>
+git checkout -b rama_nueva
+```
+
+**Buenas prácticas:**
+- Limpia tu directorio antes de viajar al pasado.
+- No te quedes mucho tiempo en Detached HEAD.
+- Úsalo para aprender de proyectos grandes.
