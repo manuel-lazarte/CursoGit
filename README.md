@@ -222,3 +222,54 @@ git checkout -b rama_nueva
 - Limpia tu directorio antes de viajar al pasado.
 - No te quedes mucho tiempo en Detached HEAD.
 - Úsalo para aprender de proyectos grandes.
+
+---
+
+## Clase 6 - Merge, Fetch, Pull y Push
+
+### `git merge`
+
+Fusiona ramas. La flag `--no-ff` (no fast forward) preserva el historial de ramas y fuerza un commit de merge.
+
+### `git fetch`
+
+Verifica si hubo cambios en el remoto. Solo avisa, no aplica.
+
+### `git pull`
+
+Trae los cambios del remoto y los aplica:
+
+```bash
+git pull origin <rama>
+```
+
+### `git push`
+
+Sube los commits locales:
+
+```bash
+git push origin <rama>
+git push -u origin <rama>   # primera vez
+```
+
+### Flujo de trabajo (sin PRs)
+
+```bash
+git checkout develop
+git fetch
+git pull origin develop
+git checkout rama        # -b si la estás creando
+git merge develop        # si hubo cambios en develop
+# trabajas
+git push origin rama     # -u la primera vez
+
+git checkout develop
+git fetch
+git pull origin develop
+git merge --no-ff rama
+# resolver conflictos si hay
+git add .
+git commit
+git branch -D rama
+git push origin develop
+```
