@@ -273,3 +273,49 @@ git commit
 git branch -D rama
 git push origin develop
 ```
+
+---
+
+## Clase 7 - Pull Requests y Protección del Repositorio
+
+### ¿Qué es un Pull Request?
+
+Forma profesional de trabajar con Git/GitHub. Es una solicitud que permite revisar qué se quiere mergear antes de aplicarlo.
+
+### ¿Cómo crear un PR?
+
+1. `git push origin rama`
+2. Ir a GitHub y seguir el flujo de Create Pull Request.
+
+### Flujo con Pull Requests
+
+```bash
+git checkout develop
+git fetch
+git pull origin develop
+git checkout rama        # -b si la creas
+git merge develop
+# trabajas
+git push origin rama
+
+git checkout develop
+git fetch
+git checkout rama
+git merge develop        # si hubo cambios
+git add .
+git commit
+git push origin rama
+# Crear PR desde GitHub
+```
+
+### ¿Por qué usar PRs?
+
+Por **seguridad**. Que cualquiera pueda mergear sin revisión es riesgoso. Los PRs:
+- Fuerzan la revisión del equipo.
+- Limitan la colaboración descontrolada.
+- Obligan al debate.
+- Permiten oponerse a cambios o sugerir mejoras.
+
+### Proteger el repositorio
+
+Para limitar realmente la colaboración hay que configurar reglas de protección de rama desde GitHub: **Settings → Branches → Branch protection rules**.
