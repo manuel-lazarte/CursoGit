@@ -319,3 +319,55 @@ Por **seguridad**. Que cualquiera pueda mergear sin revisión es riesgoso. Los P
 ### Proteger el repositorio
 
 Para limitar realmente la colaboración hay que configurar reglas de protección de rama desde GitHub: **Settings → Branches → Branch protection rules**.
+
+---
+
+## Clase 8 - Contribuir a Open Source desde la CLI
+
+Tutorial práctico para contribuir a un repositorio abierto sin ser colaborador invitado, siguiendo el flujo **Fork → Clone → Branch → Commit → Push → Pull Request**.
+
+### Contexto inicial
+
+Git instalado y cuenta vinculada con SSH. El primer paso es hacer **Fork** desde GitHub para tener una copia personal del repo.
+
+### Paso 1 - Clonar el fork
+
+```bash
+git clone https://github.com/tu-usuario/scesi-landing-page.git
+cd scesi-landing-page
+```
+
+### Paso 2 - Crear una rama nueva
+
+Nunca trabajar directamente en `main`:
+
+```bash
+git checkout -b docs/ejemplo-video
+```
+
+### Paso 3 - Realizar el cambio
+
+Abrir el editor, modificar el archivo (ej: agregar una línea al `README.md`) y guardar.
+
+### Paso 4 - Add y Commit
+
+```bash
+git add .
+git commit -m "docs: agrega nota de ejemplo en el README"
+```
+
+### Paso 5 - Push a GitHub
+
+```bash
+git push -u origin docs/ejemplo-video
+```
+
+### Paso 6 - Crear el Pull Request
+
+Git devuelve un enlace en la terminal. Al hacer clic, GitHub abre **Create Pull Request** para que los dueños del proyecto revisen y aprueben (o rechacen) la contribución.
+
+---
+
+## Conclusión
+
+Con estas 8 clases queda cubierto todo el ciclo profesional con Git y GitHub: desde conceptos base, estados y commits, conexión con SSH, manejo de ramas con Gitflow, sincronización con remoto, Pull Requests y finalmente cómo contribuir a Open Source.
